@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <button class="lang-btn active" data-lang="en" aria-label="English">EN</button>
+        <button class="lang-btn" data-lang="ms" aria-label="Malay">MS</button>
+    </div>
+
+    <!-- ADMIN LOGIN PAGE -->
+    <div id="adminLoginPage" class="page active">
+        <div class="admin-login-container">
+            <div class="login-card">
+                <div class="admin-logo">🌿</div>
+                <h1 class="admin-title" data-en="EcoQuest Admin" data-ms="EkoKuest Pentadbir">EcoQuest Admin</h1>
+                <p class="admin-subtitle" data-en="Management Portal" data-ms="Portal Pengurusan">Management Portal</p>
+                
+                <form id="adminLoginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="adminUsername" data-en="Admin Username" data-ms="Nama Pengguna Pentadbir">Admin Username</label>
+                        <input type="text" id="adminUsername" required placeholder="Enter admin username" data-en-placeholder="Enter admin username" data-ms-placeholder="Masukkan nama pengguna pentadbir">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminPassword" data-en="Password" data-ms="Kata Laluan">Password</label>
+                        <input type="password" id="adminPassword" required placeholder="Enter admin password" data-en-placeholder="Enter admin password" data-ms-placeholder="Masukkan kata laluan pentadbir">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large" data-en="Admin Login" data-ms="Log Masuk Pentadbir">Admin Login</button>
+                </form>
+                
+                <div id="adminLoginError" class="error-message"></div>
+                <a href="mainpage.html" class="btn-link" data-en="Back to User App" data-ms="Kembali ke Apl Pengguna">Back to User App</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD PAGE -->
+    <div id="adminDashboard" class="page">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="admin-branding">EcoQuest Admin</div>
+                <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Sidebar">☰</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-link active" data-page="dashboard" onclick="navigateAdmin('dashboard')" aria-label="Dashboard">
+                    📊 <span data-en="Dashboard" data-ms="Papan Pemuka">Dashboard</span>
+                </button>
+                <button class="nav-link" data-page="users" onclick="navigateAdmin('users')" aria-label="Users">
+                    👥 <span data-en="Users" data-ms="Pengguna">Users</span>
+                </button>
+                <button class="nav-link" data-page="tours" onclick="navigateAdmin('tours')" aria-label="Tours">
+                    🚶 <span data-en="Tours" data-ms="Perjalanan">Tours</span>
+                </button>
+                <button class="nav-link" data-page="bookings" onclick="navigateAdmin('bookings')" aria-label="Bookings">
+                    🎫 <span data-en="Bookings" data-ms="Tempahan">Bookings</span>
+                </button>
+                <button class="nav-link" data-page="wildlife" onclick="navigateAdmin('wildlife')" aria-label="Wildlife">
+                    🦁 <span data-en="Wildlife Updates" data-ms="Kemas Kini Hidupan Liar">Wildlife Updates</span>
+                </button>
+                <button class="nav-link" data-page="events" onclick="navigateAdmin('events')" aria-label="Events">
+                    📅 <span data-en="Events" data-ms="Acara">Events</span>
+                </button>
+                <button class="nav-link" data-page="reports" onclick="navigateAdmin('reports')" aria-label="Reports">
+                    📈 <span data-en="Reports" data-ms="Laporan">Reports</span>
+                </button>
+                <button class="nav-link" data-page="settings" onclick="navigateAdmin('settings')" aria-label="Settings">
+                    ⚙️ <span data-en="Settings" data-ms="Tetapan">Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-logout" onclick="adminLogout()" aria-label="Logout">
+                    🚪 <span data-en="Logout" data-ms="Log Keluar">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                        <!-- Admin back button (hidden by default) -->
+                        <button id="adminBackBtn" class="btn-back-floating-admin" onclick="adminGoBack()" aria-label="Go back" title="Back" style="display:none;">&larr;
+                        </button>
+                        <h2 id="pageTitle" data-en="Dashboard" data-ms="Papan Pemuka">Dashboard</h2>
+                    </div>
+                <div class="topbar-right">
+                    <span id="adminUsername" class="admin-info"></span>
+                    <button class="btn-profile" onclick="showAdminProfile()" aria-label="Profile">👤</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <section id="dashboardPage" class="admin-page active">
+                <div class="dashboard-grid">
+                    <!-- Statistics Cards -->
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#e8f5e9;">👥</div>
+                            <div class="stat-content">
+                                <p class="stat-label" data-en="Total Users" data-ms="Jumlah Pengguna">Total Users</p>
+                                <p class="stat-number" id="totalUsers">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#fff3e0;">🎫</div>
+                            <div class="stat-content">
+                                <p class="stat-label" data-en="Active Bookings" data-ms="Tempahan Aktif">Active Bookings</p>
+                                <p class="stat-number" id="activeBookings">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#f3e5f5;">💵</div>
+                            <div class="stat-content">
+                                <p class="stat-label" data-en="Revenue" data-ms="Hasil">Revenue</p>
+                                <p class="stat-number" id="totalRevenue">$0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background:#e0f2f1;">🌱</div>
+                            <div class="stat-content">
+                                <p class="stat-label" data-en="Active Tours" data-ms="Perjalanan Aktif">Active Tours</p>
+                                <p class="stat-number" id="activeTours">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-section">
+                        <h3 data-en="Recent Bookings" data-ms="Tempahan Terbaru">Recent Bookings</h3>
+                        <div id="recentBookingsList" class="activity-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- System Health -->
+                    <div class="dashboard-section">
+                        <h3 data-en="System Status" data-ms="Status Sistem">System Status</h3>
+                        <div class="system-status">
+                            <div class="status-item">
+                                <span data-en="Server Status" data-ms="Status Pelayan">Server Status</span>
+                                <span class="status-badge status-active">🟢 <span data-en="Online" data-ms="Dalam Talian">Online</span></span>
+                            </div>
+                            <div class="status-item">
+                                <span data-en="Database" data-ms="Pangkalan Data">Database</span>
+                                <span class="status-badge status-active">🟢 <span data-en="Connected" data-ms="Bersambung">Connected</span></span>
+                            </div>
+                            <div class="status-item">
+                                <span data-en="API Status" data-ms="Status API">API Status</span>
+                                <span class="status-badge status-active">🟢 <span data-en="Running" data-ms="Berjalan">Running</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Soil Monitoring & Lighting Controls -->
+                    <div class="dashboard-section">
+                        <h3 data-en="Environment Controls" data-ms="Kawalan Alam Sekitar">Environment Controls</h3>
+                        <div id="soilMonitor" class="soil-monitor">
+                            <p><strong data-en="Soil Moisture:" data-ms="Kelembapan Tanah:">Soil Moisture:</strong> <span id="soilMoisture">--%</span></p>
+                            <p><strong data-en="Soil Temperature:" data-ms="Suhu Tanah:">Soil Temperature:</strong> <span id="soilTemp">--°C</span></p>
+                            <p><small data-en="Last updated:" data-ms="Dikemas kini terakhir:">Last updated:</small> <span id="soilUpdated">--</span></p>
+                            <button id="refreshSoilBtn" class="btn btn-small" onclick="refreshSoilData()" data-en="Refresh" data-ms="Segarkan">Refresh</button>
+                        </div>
+
+                        <div class="lighting-control" style="margin-top:1rem;">
+                            <p><strong data-en="Automatic Lighting" data-ms="Pencahayaan Automatik">Automatic Lighting</strong></p>
+                            <div style="display:flex;gap:10px;align-items:center;">
+                                <button id="lightingToggleBtn" class="btn btn-primary btn-small" onclick="toggleAutoLighting()" data-en="Turn On" data-ms="Hidupkan">Turn On</button>
+                                <span id="lightingStatus" style="color:var(--admin-primary);font-weight:600;">Off</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Page -->
+            <section id="usersPage" class="admin-page">
+                <div class="page-header">
+                    <h2 data-en="Manage Users" data-ms="Uruskan Pengguna">Manage Users</h2>
+                    <button class="btn btn-primary" onclick="showAddUserModal()" data-en="Add User" data-ms="Tambah Pengguna">Add User</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="Search users..." data-en-placeholder="Search users..." data-ms-placeholder="Cari pengguna..." class="search-input">
+                    <button class="btn btn-small" onclick="searchUsers()" data-en="Search" data-ms="Cari">Search</button>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th data-en="ID" data-ms="ID">ID</th>
+                            <th data-en="Username" data-ms="Nama Pengguna">Username</th>
+                            <th data-en="Email" data-ms="E-mel">Email</th>
+                            <th data-en="Join Date" data-ms="Tarikh Menyertai">Join Date</th>
+                            <th data-en="EcoPoints" data-ms="EkoPointak">EcoPoints</th>
+                            <th data-en="Status" data-ms="Status">Status</th>
+                            <th data-en="Actions" data-ms="Tindakan">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersList">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Tours Page -->
+            <section id="toursPage" class="admin-page">
+                <div class="page-header">
+                    <h2 data-en="Manage Tours" data-ms="Uruskan Perjalanan">Manage Tours</h2>
+                    <button class="btn btn-primary" onclick="showAddTourModal()" data-en="Add Tour" data-ms="Tambah Perjalanan">Add Tour</button>
+                </div>
+
+                <div class="tours-container">
+                    <div id="toursList" class="admin-cards-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings Page -->
+            <section id="bookingsPage" class="admin-page">
+                <div class="page-header">
+                    <h2 data-en="Manage Bookings" data-ms="Uruskan Tempahan">Manage Bookings</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <select id="bookingStatus" class="filter-select" data-en="All Status" data-ms="Semua Status">
+                        <option value="" data-en="All Status" data-ms="Semua Status">All Status</option>
+                        <option value="pending" data-en="Pending" data-ms="Menunggu">Pending</option>
+                        <option value="confirmed" data-en="Confirmed" data-ms="Disahkan">Confirmed</option>
+                        <option value="cancelled" data-en="Cancelled" data-ms="Dibatalkan">Cancelled</option>
+                    </select>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th data-en="Booking ID" data-ms="ID Tempahan">Booking ID</th>
+                            <th data-en="User" data-ms="Pengguna">User</th>
+                            <th data-en="Tour" data-ms="Perjalanan">Tour</th>
+                            <th data-en="Date" data-ms="Tarikh">Date</th>
+                            <th data-en="Participants" data-ms="Peserta">Participants</th>
+                            <th data-en="Amount" data-ms="Jumlah">Amount</th>
+                            <th data-en="Status" data-ms="Status">Status</th>
+                            <th data-en="Actions" data-ms="Tindakan">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsList">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Wildlife Updates Page -->
+            <section id="wildlifePage" class="admin-page">
+                <div class="page-header">
+                    <h2 data-en="Wildlife Updates" data-ms="Kemas Kini Hidupan Liar">Wildlife Updates</h2>
+                    <button class="btn btn-primary" onclick="showAddWildlifeModal()" data-en="Post Update" data-ms="Hantar Kemas Kini">Post Update</button>
+                </div>
+
+                <div id="wildlifeList" class="updates-cards">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Events Page -->
+            <section id="eventsPage" class="admin-page">
+                <div class="page-header">
+                    <h2 data-en="Manage Events" data-ms="Uruskan Acara">Manage Events</h2>
+                    <button class="btn btn-primary" onclick="showAddEventModal()" data-en="Create Event" data-ms="Buat Acara">Create Event</button>
+                </div>
+
+                <div id="eventsList" class="admin-cards-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section id="reportsPage" class="admin-page">
+                <div class="page-header">
+                    <h2 data-en="Analytics & Reports" data-ms="Analitik & Laporan">Analytics & Reports</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3 data-en="User Growth" data-ms="Pertumbuhan Pengguna">User Growth</h3>
+                        <div class="chart-placeholder">📈 Chart visualization</div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3 data-en="Revenue Trend" data-ms="Aliran Hasil">Revenue Trend</h3>
+                        <div class="chart-placeholder">💰 Chart visualization</div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3 data-en="Popular Tours" data-ms="Perjalanan Popular">Popular Tours</h3>
+                        <div class="chart-placeholder">🎯 Chart visualization</div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3 data-en="Booking Trends" data-ms="Aliran Tempahan">Booking Trends</h3>
+                        <div class="chart-placeholder">📊 Chart visualization</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settingsPage" class="admin-page">
+                <div class="page-header">
+                    <h2 data-en="Admin Settings" data-ms="Tetapan Pentadbir">Admin Settings</h2>
+                </div>
+
+                <div class="settings-form">
+                    <div class="settings-section">
+                        <h3 data-en="General Settings" data-ms="Tetapan Umum">General Settings</h3>
+                        
+                        <div class="form-group">
+                            <label for="appName" data-en="App Name" data-ms="Nama Apl">App Name</label>
+                            <input type="text" id="appName" value="EcoQuest" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appVersion" data-en="App Version" data-ms="Versi Apl">App Version</label>
+                            <input type="text" id="appVersion" value="1.0.0" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parkName" data-en="Park Name" data-ms="Nama Taman">Park Name</label>
+                            <input type="text" id="parkName" value="Eco Nature Park" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 data-en="Email Settings" data-ms="Tetapan E-mel">Email Settings</h3>
+                        
+                        <div class="form-group">
+                            <label for="adminEmail" data-en="Admin Email" data-ms="E-mel Pentadbir">Admin Email</label>
+                            <input type="email" id="adminEmail" value="admin@ecoquest.com" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportEmail" data-en="Support Email" data-ms="E-mel Sokongan">Support Email</label>
+                            <input type="email" id="supportEmail" value="support@ecoquest.com" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 data-en="Notification Settings" data-ms="Tetapan Pemberitahuan">Notification Settings</h3>
+                        
+                        <div class="setting-checkbox">
+                            <input type="checkbox" id="emailNotifications" checked>
+                            <label for="emailNotifications" data-en="Enable Email Notifications" data-ms="Dayakan Pemberitahuan E-mel">Enable Email Notifications</label>
+                        </div>
+
+                        <div class="setting-checkbox">
+                            <input type="checkbox" id="smsNotifications" checked>
+                            <label for="smsNotifications" data-en="Enable SMS Notifications" data-ms="Dayakan Pemberitahuan SMS">Enable SMS Notifications</label>
+                        </div>
+
+                        <div class="setting-checkbox">
+                            <input type="checkbox" id="pushNotifications" checked>
+                            <label for="pushNotifications" data-en="Enable Push Notifications" data-ms="Dayakan Pemberitahuan Dorong">Enable Push Notifications</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveSettings()" data-en="Save Settings" data-ms="Simpan Tetapan">Save Settings</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
+            <h2 data-en="Add New User" data-ms="Tambah Pengguna Baru">Add New User</h2>
+            <form id="addUserForm" class="modal-form">
+                <div class="form-group">
+                    <label for="newUsername" data-en="Username" data-ms="Nama Pengguna">Username</label>
+                    <input type="text" id="newUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="newEmail" data-en="Email" data-ms="E-mel">Email</label>
+                    <input type="email" id="newEmail" required>
+                </div>
+                <button type="submit" class="btn btn-primary" data-en="Add User" data-ms="Tambah Pengguna">Add User</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Tour Modal -->
+    <div id="addTourModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addTourModal')">&times;</button>
+            <h2 data-en="Add New Tour" data-ms="Tambah Perjalanan Baru">Add New Tour</h2>
+            <form id="addTourForm" class="modal-form">
+                <div class="form-group">
+                    <label for="tourTitle" data-en="Tour Title" data-ms="Tajuk Perjalanan">Tour Title</label>
+                    <input type="text" id="tourTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="tourPrice" data-en="Price" data-ms="Harga">Price</label>
+                    <input type="number" id="tourPrice" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="tourCapacity" data-en="Max Capacity" data-ms="Kapasiti Maksimum">Max Capacity</label>
+                    <input type="number" id="tourCapacity" required min="1">
+                </div>
+                <button type="submit" class="btn btn-primary" data-en="Add Tour" data-ms="Tambah Perjalanan">Add Tour</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Wildlife Modal -->
+    <div id="addWildlifeModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addWildlifeModal')">&times;</button>
+            <h2 data-en="Post Wildlife Update" data-ms="Hantar Kemas Kini Hidupan Liar">Post Wildlife Update</h2>
+            <form id="addWildlifeForm" class="modal-form">
+                <div class="form-group">
+                    <label for="wildlifeTitle" data-en="Title" data-ms="Tajuk">Title</label>
+                    <input type="text" id="wildlifeTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="wildlifeContent" data-en="Content" data-ms="Kandungan">Content</label>
+                    <textarea id="wildlifeContent" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="wildlifeRanger" data-en="Ranger Name" data-ms="Nama Penjaga">Ranger Name</label>
+                    <input type="text" id="wildlifeRanger" required>
+                </div>
+                <button type="submit" class="btn btn-primary" data-en="Post Update" data-ms="Hantar Kemas Kini">Post Update</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addEventModal')">&times;</button>
+            <h2 data-en="Create New Event" data-ms="Buat Acara Baru">Create New Event</h2>
+            <form id="addEventForm" class="modal-form">
+                <div class="form-group">
+                    <label for="eventTitle" data-en="Event Title" data-ms="Tajuk Acara">Event Title</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate" data-en="Date" data-ms="Tarikh">Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation" data-en="Location" data-ms="Lokasi">Location</label>
+                    <input type="text" id="eventLocation" required>
+                </div>
+                <button type="submit" class="btn btn-primary" data-en="Create Event" data-ms="Buat Acara">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
